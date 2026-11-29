@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aplikasi/Aplikasi.csproj" />
+    <Project Path="src/Logika/Logika.csproj" />
+  </Folder>
+</Solution>

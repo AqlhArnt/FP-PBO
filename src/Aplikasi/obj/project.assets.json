@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "targets": {
+    "net8.0-windows": {
+      "Logika/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/Logika.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Logika.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Logika/1.0.0": {
+      "type": "project",
+      "path": "../Logika/Logika.csproj",
+      "msbuildProject": "../Logika/Logika.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0-windows": [
+      "Logika >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\aqil\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\aqil\\OneDrive\\Documents\\Aqilah ITS 2025-2029\\Semester 3\\Pemrograman Berorientasi Objek\\FP-PBO\\src\\Aplikasi\\Aplikasi.csproj",
+      "projectName": "Aplikasi",
+      "projectPath": "C:\\Users\\aqil\\OneDrive\\Documents\\Aqilah ITS 2025-2029\\Semester 3\\Pemrograman Berorientasi Objek\\FP-PBO\\src\\Aplikasi\\Aplikasi.csproj",
+      "packagesPath": "C:\\Users\\aqil\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\aqil\\OneDrive\\Documents\\Aqilah ITS 2025-2029\\Semester 3\\Pemrograman Berorientasi Objek\\FP-PBO\\src\\Aplikasi\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\aqil\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0-windows"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0-windows": {
+          "framework": "net8.0-windows7.0",
+          "targetAlias": "net8.0-windows",
+          "projectReferences": {
+            "C:\\Users\\aqil\\OneDrive\\Documents\\Aqilah ITS 2025-2029\\Semester 3\\Pemrograman Berorientasi Objek\\FP-PBO\\src\\Logika\\Logika.csproj": {
+              "projectPath": "C:\\Users\\aqil\\OneDrive\\Documents\\Aqilah ITS 2025-2029\\Semester 3\\Pemrograman Berorientasi Objek\\FP-PBO\\src\\Logika\\Logika.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "10.0.400"
+    },
+    "frameworks": {
+      "net8.0-windows": {
+        "framework": "net8.0-windows7.0",
+        "targetAlias": "net8.0-windows",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.WindowsDesktop.App.WindowsForms": {
+            "privateAssets": "none"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}
