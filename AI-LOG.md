@@ -1,6 +1,7 @@
 # AI-LOG
 
 ## Muhammad Aqilah Arianto (5025251203)
+## Joel Angga Fransmartua Manalu (5025251212)
 
 ### Kerangka Inti Logika Trash Sorting (Pos M2)
 - Prompt: "Bantu menyusun kerangka awal solusi .NET 8 (src/Logika dan src/Aplikasi) serta kelas Sampah, IPenilaian, dan Permainan untuk alur Trash Sorting."
