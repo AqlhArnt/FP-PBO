@@ -1,85 +1,123 @@
+using System.Drawing;
 using Logika;
 
 namespace Aplikasi;
 
 public partial class Form1 : Form
 {
-    private readonly TrashSortingGame _permainan;
+    private TrashSortingGame _permainan;
+
     private readonly Label _lblJudul;
     private readonly Label _lblInfo;
     private readonly Label _lblSampah;
     private readonly Label _lblUmpanBalik;
+
     private readonly Button _btnOrganik;
     private readonly Button _btnAnorganik;
+    private readonly Button _btnLanjut;
     private readonly Button _btnUlangi;
+
+    private int _levelSaatIni = 1;
+    private int _skorTotal = 0;
+    private bool _levelSudahDihitung = false;
 
     public Form1()
     {
         Text = "Eco Kids - Trash Sorting";
-        Size = new Size(800, 500);
-        MinimumSize = new Size(720, 460);
+        Size = new Size(850, 550);
+        MinimumSize = new Size(800, 500);
+        StartPosition = FormStartPosition.CenterParent;
+        BackColor = Color.FromArgb(248, 250, 246);
 
-        var fontUtama = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point);
-        var fontJudul = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point);
-        var fontSampah = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
+        var fontUtama = new Font("Segoe UI", 14F);
+        var fontJudul = new Font("Segoe UI", 19F, FontStyle.Bold);
+        var fontSampah = new Font("Segoe UI", 17F, FontStyle.Bold);
 
         _lblJudul = new Label
         {
-            Text = "Eco Kids: Pilah Sampah Organik & Anorganik",
+            Text = "ECO KIDS: PILAH SAMPAH",
             Font = fontJudul,
+            ForeColor = Color.FromArgb(47, 125, 79),
             Location = new Point(30, 20),
-            Size = new Size(720, 36)
+            Size = new Size(750, 40)
         };
 
         _lblInfo = new Label
         {
             Font = fontUtama,
-            Location = new Point(30, 68),
-            Size = new Size(720, 30)
+            Location = new Point(30, 75),
+            Size = new Size(750, 35)
         };
 
         _lblSampah = new Label
         {
             Font = fontSampah,
-            Location = new Point(30, 115),
-            Size = new Size(720, 40)
+            Location = new Point(30, 130),
+            Size = new Size(750, 45)
         };
 
         _btnOrganik = new Button
         {
             Text = "Sampah Organik",
             Font = fontUtama,
-            Location = new Point(30, 170),
-            Size = new Size(210, 50)
+            Location = new Point(30, 195),
+            Size = new Size(220, 55),
+            BackColor = Color.FromArgb(47, 125, 79),
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat
         };
-        _btnOrganik.Click += (_, _) => ProsesJawaban(KategoriSampah.Organik);
 
         _btnAnorganik = new Button
         {
             Text = "Sampah Anorganik",
             Font = fontUtama,
-            Location = new Point(260, 170),
-            Size = new Size(220, 50)
+            Location = new Point(270, 195),
+            Size = new Size(240, 55),
+            BackColor = Color.FromArgb(47, 125, 79),
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat
         };
-        _btnAnorganik.Click += (_, _) => ProsesJawaban(KategoriSampah.Anorganik);
 
         _lblUmpanBalik = new Label
         {
-            Text = "Pilih kategori sampah untuk memulai latihan.",
+            Text = "Pilih kategori sampah yang tepat!",
             Font = fontUtama,
-            Location = new Point(30, 240),
-            Size = new Size(720, 110)
+            Location = new Point(30, 275),
+            Size = new Size(750, 100)
+        };
+
+        _btnLanjut = new Button
+        {
+            Text = "Lanjut Level Berikutnya",
+            Font = fontUtama,
+            Location = new Point(30, 395),
+            Size = new Size(260, 50),
+            Visible = false,
+            BackColor = Color.FromArgb(47, 125, 79),
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat
         };
 
         _btnUlangi = new Button
         {
             Text = "Main Lagi",
             Font = fontUtama,
-            Location = new Point(30, 365),
-            Size = new Size(160, 45),
+            Location = new Point(30, 395),
+            Size = new Size(180, 50),
             Visible = false
         };
-        _btnUlangi.Click += (_, _) => MulaiSesiBaru();
+
+        _btnOrganik.Click += (_, _) =>
+            ProsesJawaban(KategoriSampah.Organik);
+
+        _btnAnorganik.Click += (_, _) =>
+            ProsesJawaban(KategoriSampah.Anorganik);
+
+        _btnLanjut.Click += (_, _) =>
+            LanjutLevel();
+
+        _btnUlangi.Click += (_, _) =>
+            MulaiUlang();
 
         Controls.AddRange(new Control[]
         {
@@ -89,69 +127,280 @@ public partial class Form1 : Form
             _btnOrganik,
             _btnAnorganik,
             _lblUmpanBalik,
+            _btnLanjut,
             _btnUlangi
         });
 
-        _permainan = BuatPermainan();
+        _permainan = BuatPermainan(1);
+
         PerbaruiTampilan();
     }
 
-    private static TrashSortingGame BuatPermainan()
+    // DATA 3 LEVEL, TOTAL 30 SOAL
+    private static List<Sampah> AmbilSoal(int nomorLevel)
     {
-        var soalLevel1 = new List<Sampah>
+        return nomorLevel switch
         {
-            new SampahOrganik("Daun Kering", "Dapat membusuk menjadi kompos alami."),
-            new SampahAnorganik("Botol Plastik", "Perlu dipilah untuk didaur ulang."),
-            new SampahOrganik("Sisa Kulit Buah", "Berasal dari bahan alami yang mudah terurai."),
-            new SampahAnorganik("Kaleng Minuman", "Terbuat dari logam yang dapat didaur ulang.")
-        };
+            1 => new List<Sampah>
+            {
+                new SampahOrganik(
+                    "Daun Kering",
+                    "Daun dapat diolah menjadi kompos."),
 
-        var level = new LevelPermainan(1, soalLevel1);
+                new SampahAnorganik(
+                    "Botol Plastik",
+                    "Botol plastik dapat didaur ulang."),
+
+                new SampahOrganik(
+                    "Kulit Pisang",
+                    "Kulit pisang dapat terurai secara alami."),
+
+                new SampahAnorganik(
+                    "Kaleng Minuman",
+                    "Kaleng logam dapat didaur ulang."),
+
+                new SampahOrganik(
+                    "Sisa Sayuran",
+                    "Sisa sayuran dapat dijadikan kompos."),
+
+                new SampahAnorganik(
+                    "Botol Kaca",
+                    "Kaca dapat diproses untuk digunakan kembali."),
+
+                new SampahOrganik(
+                    "Ranting Pohon",
+                    "Ranting berasal dari tumbuhan dan dapat terurai."),
+
+                new SampahAnorganik(
+                    "Sedotan Plastik",
+                    "Sedotan plastik sulit terurai secara alami."),
+
+                new SampahOrganik(
+                    "Kulit Jeruk",
+                    "Kulit jeruk merupakan sisa bahan alami."),
+
+                new SampahAnorganik(
+                    "Bungkus Plastik",
+                    "Bungkus plastik perlu dipilah dan dikelola.")
+            },
+
+            2 => new List<Sampah>
+            {
+                new SampahOrganik(
+                    "Cangkang Telur",
+                    "Cangkang telur dapat dimanfaatkan sebagai kompos."),
+
+                new SampahAnorganik(
+                    "Styrofoam",
+                    "Styrofoam sulit terurai dan perlu dikelola khusus."),
+
+                new SampahOrganik(
+                    "Ampas Kopi",
+                    "Ampas kopi dapat dimanfaatkan sebagai kompos."),
+
+                new SampahAnorganik(
+                    "Kemasan Snack",
+                    "Kemasan snack umumnya terbuat dari bahan campuran plastik."),
+
+                new SampahOrganik(
+                    "Tulang Ikan",
+                    "Tulang ikan berasal dari makhluk hidup dan dapat terurai."),
+
+                new SampahAnorganik(
+                    "Pecahan Kaca",
+                    "Pecahan kaca perlu dipilah dan didaur ulang dengan aman."),
+
+                new SampahOrganik(
+                    "Bunga Layu",
+                    "Bunga yang layu dapat terurai secara alami."),
+
+                new SampahAnorganik(
+                    "Kantong Plastik",
+                    "Kantong plastik membutuhkan waktu lama untuk terurai."),
+
+                new SampahOrganik(
+                    "Serbuk Kayu",
+                    "Serbuk kayu berasal dari tumbuhan."),
+
+                new SampahAnorganik(
+                    "Aluminium",
+                    "Aluminium merupakan logam yang dapat didaur ulang.")
+            },
+
+            3 => new List<Sampah>
+            {
+                new SampahOrganik(
+                    "Kulit Jagung",
+                    "Kulit jagung berasal dari tumbuhan dan dapat dijadikan kompos."),
+
+                new SampahAnorganik(
+                    "Aluminium Foil",
+                    "Aluminium foil termasuk bahan logam yang perlu dipilah."),
+
+                new SampahOrganik(
+                    "Sisa Nasi",
+                    "Sisa nasi merupakan bahan organik yang dapat terurai."),
+
+                new SampahAnorganik(
+                    "Ban Bekas",
+                    "Ban bekas terbuat dari karet dan perlu dikelola khusus."),
+
+                new SampahOrganik(
+                    "Daun Teh",
+                    "Daun teh bekas dapat dimanfaatkan sebagai kompos."),
+
+                new SampahAnorganik(
+                    "Pipa PVC",
+                    "Pipa PVC merupakan bahan plastik yang sulit terurai."),
+
+                new SampahOrganik(
+                    "Kulit Singkong",
+                    "Kulit singkong berasal dari tumbuhan dan dapat terurai."),
+
+                new SampahAnorganik(
+                    "Kaleng Aluminium",
+                    "Kaleng aluminium dapat dilebur dan didaur ulang."),
+
+                new SampahOrganik(
+                    "Sisa Roti",
+                    "Sisa roti berasal dari bahan organik dan dapat terurai."),
+
+                new SampahAnorganik(
+                    "Botol Plastik Bekas",
+                    "Botol plastik perlu dipilah agar dapat didaur ulang.")
+            },
+
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(nomorLevel),
+                "Level hanya tersedia dari 1 sampai 3.")
+        };
+    }
+
+    // MEMBUAT PERMAINAN
+    private static TrashSortingGame BuatPermainan(int nomorLevel)
+    {
+        var daftarSoal = AmbilSoal(nomorLevel);
+
+        var level = new LevelPermainan(
+            nomorLevel,
+            daftarSoal
+        );
+
         IPenilaian penilaian = new PenilaianTrashSorting();
+
         return new TrashSortingGame(level, penilaian);
     }
 
-    private void MulaiSesiBaru()
-    {
-        var permainanBaru = BuatPermainan();
-        // Perbarui tampilan dengan sesi baru
-        typeof(Form1)
-            .GetField("_permainan", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-            ?.SetValue(this, permainanBaru);
-
-        _lblUmpanBalik.Text = "Sesi baru dimulai. Pilih kategori yang tepat.";
-        _btnUlangi.Visible = false;
-        PerbaruiTampilan();
-    }
-
+    // MEMPROSES JAWABAN
     private void ProsesJawaban(KategoriSampah pilihan)
     {
         if (_permainan.SudahSelesai)
             return;
 
         var (_, umpanBalik) = _permainan.JawabSoal(pilihan);
+
         _lblUmpanBalik.Text = umpanBalik;
+
+        if (_permainan.SudahSelesai && !_levelSudahDihitung)
+        {
+            _skorTotal += _permainan.SkorSaatIni;
+            _levelSudahDihitung = true;
+
+            SelesaikanLevel();
+        }
+
         PerbaruiTampilan();
     }
 
+    // TAMPILAN SAAT LEVEL SELESAI
+    private void SelesaikanLevel()
+    {
+        _btnOrganik.Enabled = false;
+        _btnAnorganik.Enabled = false;
+
+        if (_levelSaatIni < 3)
+        {
+            _lblSampah.Text = $"Level {_levelSaatIni} Selesai!";
+
+            _lblUmpanBalik.Text +=
+                $"\n\nSkor level: {_permainan.SkorSaatIni} poin." +
+                $"\nTotal skor: {_skorTotal} poin.";
+
+            _btnLanjut.Visible = true;
+        }
+        else
+        {
+            _lblSampah.Text = "SELAMAT! SEMUA LEVEL SELESAI!";
+
+            _lblUmpanBalik.Text +=
+                $"\n\nSkor akhir: {_skorTotal} poin." +
+                "\nKamu sudah menyelesaikan 30 soal Trash Sorting!";
+
+            _btnUlangi.Visible = true;
+        }
+    }
+
+    // MELANJUTKAN LEVEL
+    private void LanjutLevel()
+    {
+        if (_levelSaatIni >= 3)
+            return;
+
+        _levelSaatIni++;
+
+        _permainan = BuatPermainan(_levelSaatIni);
+
+        _levelSudahDihitung = false;
+
+        _btnLanjut.Visible = false;
+        _btnOrganik.Enabled = true;
+        _btnAnorganik.Enabled = true;
+
+        _lblUmpanBalik.Text =
+            $"Selamat datang di Level {_levelSaatIni}!";
+
+        PerbaruiTampilan();
+    }
+
+    // MENGULANG PERMAINAN
+    private void MulaiUlang()
+    {
+        _levelSaatIni = 1;
+        _skorTotal = 0;
+        _levelSudahDihitung = false;
+
+        _permainan = BuatPermainan(1);
+
+        _btnUlangi.Visible = false;
+        _btnLanjut.Visible = false;
+
+        _btnOrganik.Enabled = true;
+        _btnAnorganik.Enabled = true;
+
+        _lblUmpanBalik.Text =
+            "Permainan baru dimulai. Semangat belajar!";
+
+        PerbaruiTampilan();
+    }
+
+    // MEMPERBARUI TAMPILAN
     private void PerbaruiTampilan()
     {
         int totalSoal = _permainan.Level.DaftarSoal.Count;
-        _lblInfo.Text = $"Level {_permainan.Level.NomorLevel} | Skor: {_permainan.SkorSaatIni}";
+
+        _lblInfo.Text =
+            $"Level {_levelSaatIni}/3 | " +
+            $"Soal: {_permainan.IndeksSoal}/{totalSoal} | " +
+            $"Skor Level: {_permainan.SkorSaatIni} | " +
+            $"Total: {_skorTotal}";
 
         if (_permainan.SudahSelesai)
-        {
-            _lblSampah.Text = "Sesi Selesai!";
-            _btnOrganik.Enabled = false;
-            _btnAnorganik.Enabled = false;
-            _btnUlangi.Visible = true;
-            _lblUmpanBalik.Text += $"\nSkor akhir kamu: {_permainan.SkorSaatIni} poin.";
             return;
-        }
 
         var soalSaatIni = _permainan.AmbilSoalAktif();
-        _lblSampah.Text = $"Soal {_permainan.IndeksSoal + 1}/{totalSoal}: {soalSaatIni?.Nama}";
-        _btnOrganik.Enabled = true;
-        _btnAnorganik.Enabled = true;
+
+        _lblSampah.Text =
+            $"Soal {_permainan.IndeksSoal + 1}/{totalSoal}: " +
+            soalSaatIni?.Nama;
     }
 }
