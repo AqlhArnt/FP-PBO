@@ -120,9 +120,9 @@ dotnet run --project src/Aplikasi/Aplikasi.csproj
 
 | Nama | Tanggung Jawab |
 |---|---|
-| Joel | Dashboard, Navigation, Eco Learning, dan integrasi antarmuka |
+| Joel Angga Fransmartua Manalu | Dashboard, Navigation, Eco Learning, dan integrasi antarmuka |
 | Muhammad Aqilah | Trash Sorting dan Eco Transformation Challenge |
-| Ananda | Eco Quiz, hasil pembelajaran, dan penyimpanan progres |
+| Semua | Eco Quiz, hasil pembelajaran, dan penyimpanan progres |
 
 ---
 
