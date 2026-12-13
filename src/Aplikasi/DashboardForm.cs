@@ -10,10 +10,10 @@ public class DashboardForm : Form
     {
         Text = "Eco Kids - Dashboard";
         StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(900, 650);
-        Size = new Size(1000, 700);
+        MinimumSize = new Size(920, 680);
+        Size = new Size(1040, 720);
         BackColor = Color.FromArgb(248, 250, 246);
-        Font = new Font("Segoe UI", 12F);
+        Font = new Font("Segoe UI", 14F);
 
         var root = new TableLayoutPanel
         {
@@ -27,7 +27,7 @@ public class DashboardForm : Form
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 115));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 65));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 45));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
 
         // HEADER
         var header = new Panel
@@ -47,10 +47,10 @@ public class DashboardForm : Form
         var subtitle = new Label
         {
             Text = "Belajar memilah sampah dan menjaga lingkungan jadi lebih seru!",
-            Font = new Font("Segoe UI", 13F),
+            Font = new Font("Segoe UI", 14F),
             ForeColor = Color.FromArgb(75, 85, 75),
             AutoSize = true,
-            Location = new Point(3, 58)
+            Location = new Point(3, 60)
         };
 
         header.Controls.Add(title);
@@ -138,7 +138,7 @@ public class DashboardForm : Form
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter,
             ForeColor = Color.DimGray,
-            Font = new Font("Segoe UI", 10F)
+            Font = new Font("Segoe UI", 14F)
         };
 
         root.Controls.Add(header, 0, 0);
@@ -170,22 +170,22 @@ public class DashboardForm : Form
             Font = new Font("Segoe UI", 15F, FontStyle.Bold),
             ForeColor = hijau,
             Location = new Point(18, 10),
-            Size = new Size(390, 32)
+            Size = new Size(420, 32)
         };
 
         var lblDeskripsi = new Label
         {
             Text = deskripsi,
-            Font = new Font("Segoe UI", 11.5F),
+            Font = new Font("Segoe UI", 14F),
             ForeColor = Color.FromArgb(70, 75, 70),
-            Location = new Point(20, 45),
-            Size = new Size(390, 48)
+            Location = new Point(20, 44),
+            Size = new Size(420, 56)
         };
 
         var tombol = new Button
         {
             Text = teksTombol,
-            Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 14F, FontStyle.Bold),
             BackColor = aksi == null
                 ? Color.LightGray
                 : hijau,
@@ -193,8 +193,8 @@ public class DashboardForm : Form
                 ? Color.DimGray
                 : Color.White,
             FlatStyle = FlatStyle.Flat,
-            Location = new Point(20, 100),
-            Size = new Size(210, 36),
+            Location = new Point(20, 106),
+            Size = new Size(255, 42),
             Enabled = aksi != null,
             Cursor = aksi == null
                 ? Cursors.Default
