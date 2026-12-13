@@ -15,6 +15,11 @@ public abstract class Sampah
     public string Penjelasan => _penjelasan;
     public abstract KategoriSampah Kategori { get; }
 
+    protected Sampah(string nama)
+        : this(nama, "Pilahlah sampah sesuai jenisnya untuk menjaga kebersihan lingkungan.")
+    {
+    }
+
     protected Sampah(string nama, string penjelasan)
     {
         if (string.IsNullOrWhiteSpace(nama))
@@ -38,6 +43,11 @@ public class SampahOrganik : Sampah
 {
     public override KategoriSampah Kategori => KategoriSampah.Organik;
 
+    public SampahOrganik(string nama)
+        : base(nama, "Bahan organik dapat terurai secara alami atau diolah menjadi kompos.")
+    {
+    }
+
     public SampahOrganik(string nama, string penjelasan)
         : base(nama, penjelasan)
     {
@@ -52,6 +62,11 @@ public class SampahOrganik : Sampah
 public class SampahAnorganik : Sampah
 {
     public override KategoriSampah Kategori => KategoriSampah.Anorganik;
+
+    public SampahAnorganik(string nama)
+        : base(nama, "Bahan anorganik perlu dipilah agar dapat didaur ulang atau dikelola dengan aman.")
+    {
+    }
 
     public SampahAnorganik(string nama, string penjelasan)
         : base(nama, penjelasan)

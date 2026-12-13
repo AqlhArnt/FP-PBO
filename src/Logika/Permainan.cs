@@ -29,6 +29,8 @@ public abstract class Permainan
     private int _skorSaatIni;
     private int _indeksSoal;
 
+    public event EventHandler<int>? SkorBerubah;
+
     public LevelPermainan Level { get; }
     public int SkorSaatIni
     {
@@ -56,6 +58,9 @@ public abstract class Permainan
 
     public (bool Benar, string UmpanBalik) JawabSoal(KategoriSampah pilihanPengguna)
     {
+        if (!Enum.IsDefined(typeof(KategoriSampah), pilihanPengguna))
+            throw new JawabanTidakValidException("Kategori sampah yang dipilih tidak valid.");
+
         var soalAktif = AmbilSoalAktif()
             ?? throw new InvalidOperationException("Semua soal pada level ini sudah dijawab.");
 
@@ -63,6 +68,8 @@ public abstract class Permainan
         int poin = _penilaian.HitungSkor(benar, Level.NomorLevel);
         SkorSaatIni += poin;
         _indeksSoal++;
+
+        SkorBerubah?.Invoke(this, SkorSaatIni);
 
         string umpanBalik = benar
             ? $"Benar! (+{poin} poin) {soalAktif.GetPenjelasanEdukasi()}"

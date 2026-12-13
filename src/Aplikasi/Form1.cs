@@ -20,17 +20,18 @@ public partial class Form1 : Form
     private int _levelSaatIni = 1;
     private int _skorTotal = 0;
     private bool _levelSudahDihitung = false;
+    private string _statusSkorEvent = "Skor level: 0";
 
     public Form1()
     {
         Text = "Eco Kids - Trash Sorting";
-        Size = new Size(850, 550);
-        MinimumSize = new Size(800, 500);
+        Size = new Size(880, 580);
+        MinimumSize = new Size(820, 520);
         StartPosition = FormStartPosition.CenterParent;
         BackColor = Color.FromArgb(248, 250, 246);
 
         var fontUtama = new Font("Segoe UI", 14F);
-        var fontJudul = new Font("Segoe UI", 19F, FontStyle.Bold);
+        var fontJudul = new Font("Segoe UI", 20F, FontStyle.Bold);
         var fontSampah = new Font("Segoe UI", 17F, FontStyle.Bold);
 
         _lblJudul = new Label
@@ -39,21 +40,21 @@ public partial class Form1 : Form
             Font = fontJudul,
             ForeColor = Color.FromArgb(47, 125, 79),
             Location = new Point(30, 20),
-            Size = new Size(750, 40)
+            Size = new Size(800, 40)
         };
 
         _lblInfo = new Label
         {
             Font = fontUtama,
-            Location = new Point(30, 75),
-            Size = new Size(750, 35)
+            Location = new Point(30, 72),
+            Size = new Size(810, 40)
         };
 
         _lblSampah = new Label
         {
             Font = fontSampah,
-            Location = new Point(30, 130),
-            Size = new Size(750, 45)
+            Location = new Point(30, 125),
+            Size = new Size(810, 50)
         };
 
         _btnOrganik = new Button
@@ -61,7 +62,7 @@ public partial class Form1 : Form
             Text = "Sampah Organik",
             Font = fontUtama,
             Location = new Point(30, 195),
-            Size = new Size(220, 55),
+            Size = new Size(230, 55),
             BackColor = Color.FromArgb(47, 125, 79),
             ForeColor = Color.White,
             FlatStyle = FlatStyle.Flat
@@ -71,8 +72,8 @@ public partial class Form1 : Form
         {
             Text = "Sampah Anorganik",
             Font = fontUtama,
-            Location = new Point(270, 195),
-            Size = new Size(240, 55),
+            Location = new Point(280, 195),
+            Size = new Size(245, 55),
             BackColor = Color.FromArgb(47, 125, 79),
             ForeColor = Color.White,
             FlatStyle = FlatStyle.Flat
@@ -83,15 +84,15 @@ public partial class Form1 : Form
             Text = "Pilih kategori sampah yang tepat!",
             Font = fontUtama,
             Location = new Point(30, 275),
-            Size = new Size(750, 100)
+            Size = new Size(810, 115)
         };
 
         _btnLanjut = new Button
         {
             Text = "Lanjut Level Berikutnya",
             Font = fontUtama,
-            Location = new Point(30, 395),
-            Size = new Size(260, 50),
+            Location = new Point(30, 415),
+            Size = new Size(275, 52),
             Visible = false,
             BackColor = Color.FromArgb(47, 125, 79),
             ForeColor = Color.White,
@@ -102,8 +103,8 @@ public partial class Form1 : Form
         {
             Text = "Main Lagi",
             Font = fontUtama,
-            Location = new Point(30, 395),
-            Size = new Size(180, 50),
+            Location = new Point(30, 415),
+            Size = new Size(190, 52),
             Visible = false
         };
 
@@ -132,7 +133,7 @@ public partial class Form1 : Form
         });
 
         _permainan = BuatPermainan(1);
-
+        MuatProgresAwal();
         PerbaruiTampilan();
     }
 
@@ -276,8 +277,8 @@ public partial class Form1 : Form
         };
     }
 
-    // MEMBUAT PERMAINAN
-    private static TrashSortingGame BuatPermainan(int nomorLevel)
+    // MEMBUAT PERMAINAN & MELANGGANI EVENT SKOR
+    private TrashSortingGame BuatPermainan(int nomorLevel)
     {
         var daftarSoal = AmbilSoal(nomorLevel);
 
@@ -288,7 +289,51 @@ public partial class Form1 : Form
 
         IPenilaian penilaian = new PenilaianTrashSorting();
 
-        return new TrashSortingGame(level, penilaian);
+        var game = new TrashSortingGame(level, penilaian);
+        _statusSkorEvent = "Skor level: 0";
+        game.SkorBerubah += OnSkorBerubah;
+        return game;
+    }
+
+    private void OnSkorBerubah(object? sender, int skorBaru)
+    {
+        _statusSkorEvent = $"Skor level: {skorBaru}";
+        PerbaruiTampilan();
+    }
+
+    private void MuatProgresAwal()
+    {
+        try
+        {
+            using var penyimpanan = new PenyimpananJson();
+            DataProgres progres = penyimpanan.Muat();
+            if (progres.SkorTerakhir > 0)
+            {
+                _lblUmpanBalik.Text =
+                    $"Progres tersimpan: skor terakhir {progres.SkorTerakhir} poin (level tertinggi {progres.LevelTertinggiSelesai}).";
+            }
+        }
+        catch (DataProgresException ex)
+        {
+            _lblUmpanBalik.Text = $"Peringatan progres: {ex.Message}";
+        }
+    }
+
+    private void SimpanProgresSekarang(int levelSelesai)
+    {
+        try
+        {
+            using var penyimpanan = new PenyimpananJson();
+            penyimpanan.Simpan(new DataProgres
+            {
+                SkorTerakhir = _skorTotal,
+                LevelTertinggiSelesai = levelSelesai
+            });
+        }
+        catch (DataProgresException ex)
+        {
+            _lblUmpanBalik.Text += $"{Environment.NewLine}Gagal menyimpan progres: {ex.Message}";
+        }
     }
 
     // MEMPROSES JAWABAN
@@ -297,19 +342,26 @@ public partial class Form1 : Form
         if (_permainan.SudahSelesai)
             return;
 
-        var (_, umpanBalik) = _permainan.JawabSoal(pilihan);
-
-        _lblUmpanBalik.Text = umpanBalik;
-
-        if (_permainan.SudahSelesai && !_levelSudahDihitung)
+        try
         {
-            _skorTotal += _permainan.SkorSaatIni;
-            _levelSudahDihitung = true;
+            var (_, umpanBalik) = _permainan.JawabSoal(pilihan);
+            _lblUmpanBalik.Text = umpanBalik;
 
-            SelesaikanLevel();
+            if (_permainan.SudahSelesai && !_levelSudahDihitung)
+            {
+                _skorTotal += _permainan.SkorSaatIni;
+                _levelSudahDihitung = true;
+
+                SimpanProgresSekarang(_levelSaatIni);
+                SelesaikanLevel();
+            }
+
+            PerbaruiTampilan();
         }
-
-        PerbaruiTampilan();
+        catch (JawabanTidakValidException ex)
+        {
+            _lblUmpanBalik.Text = $"Pilihan tidak valid: {ex.Message}";
+        }
     }
 
     // TAMPILAN SAAT LEVEL SELESAI
@@ -391,7 +443,7 @@ public partial class Form1 : Form
         _lblInfo.Text =
             $"Level {_levelSaatIni}/3 | " +
             $"Soal: {_permainan.IndeksSoal}/{totalSoal} | " +
-            $"Skor Level: {_permainan.SkorSaatIni} | " +
+            $"{_statusSkorEvent} | " +
             $"Total: {_skorTotal}";
 
         if (_permainan.SudahSelesai)
