@@ -8,22 +8,22 @@ public class LearningForm : Form
     {
         Text = "Eco Kids - Eco Learning";
         StartPosition = FormStartPosition.CenterParent;
-        Size = new Size(900, 680);
-        MinimumSize = new Size(800, 600);
+        Size = new Size(980, 700);
+        MinimumSize = new Size(880, 620);
         BackColor = Color.FromArgb(248, 250, 246);
-        Font = new Font("Segoe UI", 12F);
+        Font = new Font("Segoe UI", 14F);
 
         var root = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 1,
             RowCount = 4,
-            Padding = new Padding(35)
+            Padding = new Padding(30)
         };
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 70));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 65));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 55));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 35));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
 
         var title = new Label
         {
@@ -41,27 +41,39 @@ public class LearningForm : Form
             WrapContents = false,
             AutoScroll = true,
             BackColor = Color.White,
-            Padding = new Padding(22)
+            Padding = new Padding(20)
         };
 
         materi.Controls.Add(BuatBagian(
             "1. Sampah Organik",
-            "Sampah organik berasal dari makhluk hidup dan umumnya dapat terurai secara alami.\\nContoh: daun kering, sisa sayuran, kulit buah, dan sisa makanan.\\nSalah satu cara mengelolanya adalah mengolah bahan organik menjadi kompos."));
+            "Sampah organik berasal dari makhluk hidup dan umumnya dapat terurai secara alami." +
+            Environment.NewLine +
+            "Contoh: daun kering, sisa sayuran, kulit buah, dan sisa makanan." +
+            Environment.NewLine +
+            "Salah satu cara mengelolanya adalah mengolah bahan organik menjadi kompos."));
 
         materi.Controls.Add(BuatBagian(
             "2. Sampah Anorganik",
-            "Sampah anorganik mencakup bahan seperti plastik, kaca, dan logam yang membutuhkan waktu lama untuk terurai.\\nContoh: botol plastik, kaleng minuman, dan botol kaca.\\nSampah ini perlu dipilah dan dapat disalurkan untuk digunakan kembali atau didaur ulang."));
+            "Sampah anorganik mencakup bahan seperti plastik, kaca, dan logam yang sulit terurai alami." +
+            Environment.NewLine +
+            "Contoh: botol plastik, kaleng minuman, dan botol kaca." +
+            Environment.NewLine +
+            "Sampah ini perlu dipilah dan dapat digunakan kembali atau didaur ulang."));
 
         materi.Controls.Add(BuatBagian(
-            "3. Mengenal prinsip 3R",
-            "REDUCE: mengurangi penggunaan barang yang berpotensi menjadi sampah, misalnya membawa botol minum sendiri.\\nREUSE: menggunakan kembali barang yang masih layak, misalnya memakai kembali wadah.\\nRECYCLE: mendaur ulang bahan bekas menjadi barang atau bahan yang berguna."));
+            "3. Mengenal Prinsip 3R",
+            "REDUCE: mengurangi penggunaan barang yang berpotensi menjadi sampah (mis. bawa botol minum sendiri)." +
+            Environment.NewLine +
+            "REUSE: memakai kembali barang yang masih layak (mis. wadah bekas)." +
+            Environment.NewLine +
+            "RECYCLE: mendaur ulang bahan bekas menjadi barang yang berguna."));
 
         var note = new Label
         {
             Text = "Ingat: buang sampah sesuai jenisnya dan pilih cara pengelolaan yang tepat.",
             Dock = DockStyle.Fill,
             ForeColor = Color.FromArgb(47, 100, 60),
-            Font = new Font("Segoe UI", 11F, FontStyle.Italic),
+            Font = new Font("Segoe UI", 14F, FontStyle.Italic),
             TextAlign = ContentAlignment.MiddleLeft
         };
 
@@ -69,11 +81,11 @@ public class LearningForm : Form
         {
             Text = "Kembali ke Dashboard",
             Dock = DockStyle.Right,
-            Width = 220,
+            Width = 260,
             BackColor = Color.FromArgb(47, 125, 79),
             ForeColor = Color.White,
             FlatStyle = FlatStyle.Flat,
-            Font = new Font("Segoe UI", 11F, FontStyle.Bold)
+            Font = new Font("Segoe UI", 14F, FontStyle.Bold)
         };
         back.FlatAppearance.BorderSize = 0;
         back.Click += (_, _) => Close();
@@ -89,10 +101,10 @@ public class LearningForm : Form
     {
         var panel = new Panel
         {
-            Width = 770,
-            Height = 145,
-            Margin = new Padding(0, 0, 0, 15),
-            Padding = new Padding(12),
+            Width = 850,
+            Height = 195,
+            Margin = new Padding(0, 0, 0, 16),
+            Padding = new Padding(14),
             BackColor = Color.FromArgb(242, 248, 240),
             BorderStyle = BorderStyle.FixedSingle
         };
@@ -100,19 +112,19 @@ public class LearningForm : Form
         var heading = new Label
         {
             Text = judul,
-            Font = new Font("Segoe UI", 15F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
             ForeColor = Color.FromArgb(47, 125, 79),
-            Location = new Point(12, 10),
-            Size = new Size(720, 30)
+            Location = new Point(14, 10),
+            Size = new Size(800, 32)
         };
 
         var body = new Label
         {
-            Text = isi.Replace("\\n", Environment.NewLine),
-            Font = new Font("Segoe UI", 11F),
+            Text = isi,
+            Font = new Font("Segoe UI", 14F),
             ForeColor = Color.FromArgb(45, 50, 45),
-            Location = new Point(14, 45),
-            Size = new Size(720, 88)
+            Location = new Point(14, 46),
+            Size = new Size(810, 132)
         };
 
         panel.Controls.Add(heading);
